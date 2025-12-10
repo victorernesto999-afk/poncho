@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Inicio - Sistema Escolar{% endblock %}
+
+{% block content %}
+<h2>Tableros de Información</h2>
+<p>Bienvenido al sistema. Aquí puedes ver los registros actuales.</p>
+
+{% if not estudiantes %}
+<div class="alert alert-info">
+    No hay datos aún. <a href="{{ url_for('main.seed') }}">Haga clic aquí para generar datos de prueba (Seed).</a>
+</div>
+{% endif %}
+
+<table>
+    <caption>Estudiantes Registrados</caption>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Legajo</th>
+            <th>Nombre</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for estudiante in estudiantes %}
+        <tr>
+            <td>{{ estudiante.id }}</td>
+            <td>{{ estudiante.legajo }}</td>
+            <td>{{ estudiante.nombre }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="3">No hay estudiantes registrados.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<table>
+    <caption>Materias Disponibles</caption>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Código</th>
+            <th>Nombre</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for materia in materias %}
+        <tr>
+            <td>{{ materia.id }}</td>
+            <td>{{ materia.codigo }}</td>
+            <td>{{ materia.nombre }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="3">No hay materias registradas.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% if inscripciones %}
+<table>
+    <caption>Últimas Inscripciones</caption>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Estudiante</th>
+            <th>Materia</th>
+            <th>Fecha</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for inscripcion in inscripciones %}
+        <tr>
+            <td>{{ inscripcion.id }}</td>
+            <td>{{ inscripcion.estudiante.nombre }}</td>
+            <td>{{ inscripcion.materia.nombre }}</td>
+            <td>{{ inscripcion.fecha.strftime('%Y-%m-%d %H:%M') }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endif %}
+
+{% endblock %}

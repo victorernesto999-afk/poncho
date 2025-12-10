@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Inscripción - Sistema Escolar{% endblock %}
+
+{% block content %}
+<h2>Inscribir Estudiante a Materia</h2>
+
+{% if not estudiantes or not materias %}
+<div class="alert alert-info">
+    Faltan datos para realizar inscripciones. <a href="{{ url_for('main.seed') }}">Genere datos de prueba primero.</a>
+</div>
+{% else %}
+<form method="POST" action="{{ url_for('main.enroll') }}">
+    <div class="form-group">
+        <label for="estudiante_id">Estudiante</label>
+        <select name="estudiante_id" id="estudiante_id" required>
+            <option value="" disabled selected>Seleccione un estudiante</option>
+            {% for estudiante in estudiantes %}
+            <option value="{{ estudiante.id }}">{{ estudiante.nombre }} ({{ estudiante.legajo }})</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="materia_id">Materia</label>
+        <select name="materia_id" id="materia_id" required>
+            <option value="" disabled selected>Seleccione una materia</option>
+            {% for materia in materias %}
+            <option value="{{ materia.id }}">{{ materia.nombre }} ({{ materia.codigo }})</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <button type="submit">Inscribir</button>
+</form>
+{% endif %}
+
+<p style="text-align: center; margin-top: 20px;">
+    <a href="{{ url_for('main.index') }}">Volver al inicio</a>
+</p>
+{% endblock %}
